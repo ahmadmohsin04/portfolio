@@ -1,0 +1,28 @@
+/* ─── Certificates ─────────────────────────────────────────────
+   The section is built entirely from the shared row vocabulary in
+   index-rows.css, so it inherits the same numbering, type scale and
+   hover behaviour as Work and Beyond Code. Only the issuer/date pair
+   needs anything of its own: the meta column carries two facts here
+   rather than one, so the date drops onto its own line underneath the
+   issuer instead of running on. */
+
+.cert__date {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+}
+
+/* On a phone the meta column already moves under the title, where a
+   stacked issuer and date reads as two orphaned lines. Set them on one. */
+@media (max-width: 860px) {
+  .cert__date {
+    display: inline;
+    margin-top: 0;
+  }
+  .cert__date::before {
+    content: ' · ';
+  }
+}
