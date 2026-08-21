@@ -6,7 +6,7 @@ import './YouTube.css';
 
 const CHANNEL = 'https://www.youtube.com/@ahmadmohsin7';
 
-const topics = ['Coding Projects', 'Campus Life', 'Build Vlogs'];
+const topics = ['Reviews', 'Theories', 'Shorts'];
 
 const YouTube = () => {
   return (
@@ -18,14 +18,14 @@ const YouTube = () => {
 
         <h2 className="section-title">
           <MaskedText
-            text="Building in public"
+            text="Arguing about films"
             wordClassName={(w, i) => (i >= 1 ? 'gradient-text' : '')}
           />
         </h2>
 
         <Reveal delay={0.1}>
           <p className="idx__lead">
-            Code, campus, and everything in between — documented on YouTube.
+            Hollywood breakdowns, theories, and quick shorts — new every week.
           </p>
         </Reveal>
 
@@ -53,9 +53,9 @@ const YouTube = () => {
                 <span className="idx__title">Ahmad Mohsin</span>
               </span>
               <span className="idx__note">
-                A student sharing coding projects, campus life, and the adventures along
-                the way. The projects on this portfolio have a story behind them — the
-                channel is where I tell it.
+                I break down Hollywood movies and series — the ones I'm loving, the ones
+                I'm hating, and everything in between. Reviews, theories, and quick shorts
+                on what's worth your time and what isn't.
               </span>
             </span>
 
