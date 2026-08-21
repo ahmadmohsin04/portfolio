@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FiArrowLeft, FiX } from 'react-icons/fi';
-import { FaGithub, FaExternalLinkAlt, FaYoutube } from 'react-icons/fa';
+import { FaGithub, FaExternalLinkAlt, FaYoutube, FaLinkedin } from 'react-icons/fa';
 import '../App.css';
 import './StockPipelineDetail.css';
 
@@ -9,6 +9,7 @@ const LIVE     = 'https://stock-dashboard-qh6l.onrender.com';
 const GITHUB   = 'https://github.com/ahmadmohsin04/realtime-stock-pipeline';
 const YOUTUBE  = 'https://www.youtube.com/watch?v=HT6rHe7N0Zs';
 const YT_EMBED = 'https://www.youtube.com/embed/HT6rHe7N0Zs';
+const LINKEDIN = 'https://www.linkedin.com/posts/activity-7496617691005460480-NBAG';
 
 const stats = [
   { value: '4',    label: 'Tickers polled live' },
@@ -235,6 +236,16 @@ const StockPipelineDetail = () => {
             >
               <FaGithub size={15} />
               Source Code
+              <FaExternalLinkAlt size={11} />
+            </a>
+            <a
+              href={LINKEDIN}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--ghost"
+            >
+              <FaLinkedin size={15} />
+              LinkedIn Post
               <FaExternalLinkAlt size={11} />
             </a>
           </div>

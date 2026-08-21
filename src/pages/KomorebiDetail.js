@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FiArrowLeft, FiX } from 'react-icons/fi';
+import { FaLinkedin, FaExternalLinkAlt } from 'react-icons/fa';
 import '../App.css';
 import './KomorebiDetail.css';
+
+const LINKEDIN = 'https://www.linkedin.com/posts/activity-7496615804835262464-98wq';
 
 const screens = [
   {
@@ -112,6 +115,19 @@ const KomorebiDetail = () => {
             consolidates academics, productivity, and campus essentials into one clean,
             colour-coded interface — purpose-built for the way students actually work.
           </p>
+
+          <div className="detail__hero-actions">
+            <a
+              href={LINKEDIN}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--ghost"
+            >
+              <FaLinkedin size={15} />
+              LinkedIn Post
+              <FaExternalLinkAlt size={11} />
+            </a>
+          </div>
 
           <div className="kom-coming-soon">
             <span className="kom-coming-soon__dot" />

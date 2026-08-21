@@ -6,7 +6,7 @@ import '../App.css';
 import './ChessDetail.css';
 
 const LIVE     = 'https://playmasterchess.vercel.app/';
-const LINKEDIN = 'https://www.linkedin.com/posts/ahmad-mohsin01_webdevelopment-javascript-chess-ugcPost-7469432174732210176-TMF8/';
+const LINKEDIN = 'https://www.linkedin.com/posts/activity-7496617188511031296-tSVe';
 
 const screens = [
   {

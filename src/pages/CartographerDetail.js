@@ -7,7 +7,7 @@ import './CartographerDetail.css';
 
 const LIVE     = 'https://codebase-cartographer-mohsin.vercel.app';
 const GITHUB   = 'https://github.com/ahmadmohsin04/codebase_cartographer';
-const LINKEDIN = 'https://www.linkedin.com/posts/ahmad-mohsin01_softwareengineering-webdevelopment-typescript-activity-7490462913091219456-oB4d';
+const LINKEDIN = 'https://www.linkedin.com/posts/ahmad-mohsin01_softwareengineering-typescript-nextjs-ugcPost-7496619214674526208-92_T/';
 const YOUTUBE  = 'https://youtu.be/4kfdFSao31Q';
 const YT_EMBED = 'https://www.youtube.com/embed/4kfdFSao31Q';
 

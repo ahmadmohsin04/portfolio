@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FiArrowLeft, FiX } from 'react-icons/fi';
-import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
+import { FaGithub, FaExternalLinkAlt, FaLinkedin } from 'react-icons/fa';
 import '../App.css';
 import './CryptoDetail.css';
 
 const GITHUB = 'https://github.com/ahmadmohsin04/crypto-wallet-ui';
+const LINKEDIN = 'https://www.linkedin.com/posts/activity-7496616245149134850-ocbw';
 
 const screens = [
   {
@@ -91,6 +92,16 @@ const CryptoDetail = () => {
             >
               <FaGithub size={16} />
               View on GitHub
+              <FaExternalLinkAlt size={11} />
+            </a>
+            <a
+              href={LINKEDIN}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--ghost"
+            >
+              <FaLinkedin size={15} />
+              LinkedIn Post
               <FaExternalLinkAlt size={11} />
             </a>
           </div>

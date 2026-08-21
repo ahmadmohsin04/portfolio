@@ -6,7 +6,7 @@ import '../App.css';
 import './HabitTrackerDetail.css';
 
 const GITHUB = 'https://github.com/ahmadmohsin04/Habit-Tracker-App';
-const LINKEDIN = 'https://www.linkedin.com/posts/ahmad-mohsin01_flutter-dart-mobiledevelopment-activity-7377646604616552448-8AZD';
+const LINKEDIN = 'https://www.linkedin.com/posts/activity-7496616726399418368-0RpJ';
 
 const screens = [
   {

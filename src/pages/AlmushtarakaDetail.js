@@ -1,9 +1,11 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FiArrowLeft } from 'react-icons/fi';
-import { FaExternalLinkAlt } from 'react-icons/fa';
+import { FaLinkedin, FaExternalLinkAlt } from 'react-icons/fa';
 import '../App.css';
 import './AlmushtarakaDetail.css';
+
+const LINKEDIN = 'https://www.linkedin.com/posts/ahmad-mohsin01_react-supabase-fullstack-ugcPost-7496620907826892800-dB8_/';
 
 const modules = [
   {
@@ -182,6 +184,16 @@ const AlmushtarakaDetail = () => {
             >
               Visit Live Site
               <FaExternalLinkAlt size={12} />
+            </a>
+            <a
+              href={LINKEDIN}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--ghost"
+            >
+              <FaLinkedin size={15} />
+              LinkedIn Post
+              <FaExternalLinkAlt size={11} />
             </a>
           </div>
 

@@ -12,7 +12,7 @@ const FIGMA_LIVE =
   'https://www.figma.com/design/ZS4BXedDbppIbjpyhyByTU/Medium-Landing-Page?node-id=0-1&t=TCrJQZ7arFE5aEoX-1';
 
 const LINKEDIN_POST =
-  'https://www.linkedin.com/posts/ahmad-mohsin01_figma-uiux-flutterdeveloper-share-7434875421629792257-tDfR';
+  'https://www.linkedin.com/posts/activity-7496615307067969536-UgBc';
 
 const tags = ['Figma', 'UI/UX', 'Web Design', 'Design Systems', 'Mobile-First'];
 
