@@ -1,39 +1,73 @@
 import React from 'react';
 import { FaReact, FaNodeJs, FaJava } from 'react-icons/fa';
-import { SiFlutter, SiDart } from 'react-icons/si';
+import {
+  SiNextdotjs,
+  SiTypescript,
+  SiPython,
+  SiSupabase,
+  SiDocker,
+  SiFlutter,
+} from 'react-icons/si';
 import { Reveal, MaskedText, StaggerGroup, StaggerItem } from './motion/Motion';
 import './Skills.css';
 
+/* Ordered by how much of the work on this page each one carries, so the
+   list agrees with the projects underneath it. Next.js has a black mark,
+   which would vanish on the dark theme, so it takes the ink colour. */
 const skills = [
   {
     icon: <FaReact size={36} />,
     name: 'React',
     color: '#61dafb',
-    desc: 'Building dynamic, component-driven frontends and large-scale SPAs.',
+    desc: 'Component-driven frontends, from Al-Mushtaraka to this site.',
+  },
+  {
+    icon: <SiNextdotjs size={36} />,
+    name: 'Next.js',
+    color: 'var(--ink)',
+    desc: 'Full-stack React with server routes — the base of Codebase Cartographer.',
+  },
+  {
+    icon: <SiTypescript size={36} />,
+    name: 'TypeScript',
+    color: '#3178c6',
+    desc: 'Typed JavaScript for code that has to stay correct as it grows.',
   },
   {
     icon: <FaNodeJs size={36} />,
     name: 'Node.js',
     color: '#68a063',
-    desc: 'RESTful APIs, server-side logic, and scalable backend services.',
+    desc: 'RESTful APIs, server-side logic, and backend services.',
+  },
+  {
+    icon: <SiPython size={36} />,
+    name: 'Python',
+    color: '#3776ab',
+    desc: 'Data work with pandas — the engine of the real-time stock pipeline.',
+  },
+  {
+    icon: <SiSupabase size={36} />,
+    name: 'Supabase',
+    color: '#3ecf8e',
+    desc: 'Postgres, auth and storage behind a production trading platform.',
+  },
+  {
+    icon: <SiDocker size={36} />,
+    name: 'Docker',
+    color: '#2496ed',
+    desc: 'Containerised services that run the same everywhere.',
   },
   {
     icon: <SiFlutter size={36} />,
-    name: 'Flutter',
+    name: 'Flutter & Dart',
     color: '#54c5f8',
-    desc: 'Cross-platform mobile & frontend development from a single codebase.',
-  },
-  {
-    icon: <SiDart size={36} />,
-    name: 'Dart',
-    color: '#0175c2',
-    desc: 'The language behind Flutter — clean, typed, and performant.',
+    desc: 'Cross-platform mobile apps from a single codebase.',
   },
   {
     icon: <FaJava size={36} />,
     name: 'Java',
     color: '#f89820',
-    desc: 'Where it all began — OOP fundamentals and application development.',
+    desc: 'Where it all began — OOP fundamentals and desktop apps.',
   },
 ];
 
@@ -53,7 +87,7 @@ const Skills = () => (
 
       <Reveal delay={0.1}>
         <p className="idx__lead">
-          A focused stack, chosen for real-world impact and production-ready results.
+          The stack behind the projects below, roughly in order of how much they lean on it.
         </p>
       </Reveal>
 

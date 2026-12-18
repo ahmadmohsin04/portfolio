@@ -1,6 +1,6 @@
 /* ============================================================
    Detail-page retune.
-   The eight project pages keep their own accent colour (that's
+   The project pages keep their own accent colour (that's
    project identity) but adopt the flat editorial system:
    no glass, no heavy shadows, 8px radii, uppercase display type.
    Imported last in App.js so it wins on equal specificity.
@@ -98,7 +98,6 @@
 }
 
 /* ─── Every per-page primary button becomes a sharp block ─── */
-.chess-btn--primary,
 .pipe-btn--primary,
 .carto-btn--primary,
 .detail-page .btn,
@@ -107,7 +106,6 @@
 }
 .detail-page .tag { border-radius: var(--radius-sm); }
 
-.chess-btn--primary,
 .pipe-btn--primary,
 .carto-btn--primary {
   box-shadow: none;
@@ -117,7 +115,6 @@
   text-transform: uppercase;
   padding: 14px 26px;
 }
-.chess-btn--primary:hover,
 .pipe-btn--primary:hover,
 .carto-btn--primary:hover {
   box-shadow: none;
@@ -129,34 +126,11 @@
   margin-bottom: 18px;
 }
 
-/* ─── Chess amber is unreadable on white — darken it in light mode ─── */
-[data-theme="light"] .chess-gradient {
-  background: linear-gradient(135deg, #a16207, #854d0e);
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-[data-theme="light"] .chess-btn--primary {
-  background: linear-gradient(135deg, #a16207, #854d0e);
-  color: #fff;
-}
-[data-theme="light"] .chess-tag,
-[data-theme="light"] .chess-screen-badge {
-  color: #854d0e;
-  background: rgba(133, 77, 14, 0.07);
-  border-color: rgba(133, 77, 14, 0.22);
-}
-[data-theme="light"] .chess-feature:hover,
-[data-theme="light"] .chess-gallery__item:hover,
-[data-theme="light"] .chess-cta:hover {
-  box-shadow: none;
-}
-
 /* ─── Media wells: keep screenshots on a dark plate in both themes ─── */
 .carto-gallery__img-wrap,
 .carto-langshot__img-wrap,
 .carto-scope__img-wrap,
-.carto-video-wrapper,
-.chess-gallery__img-wrap {
+.carto-video-wrapper {
   background: #0b0b0e;
 }
 
@@ -184,7 +158,7 @@
 }
 
 @media (max-width: 700px) {
-  /* Shared by all eight project pages, and the only way back — it was
+  /* Shared by every project page, and the only way back — it was
      30px tall, which is a mouse target rather than a thumb one. */
   .detail__back-btn {
     display: inline-flex;
@@ -198,4 +172,80 @@
   .detail__section { padding: 52px 0; }
   .detail__section-title { max-width: none; }
   .detail__section-sub { margin-bottom: 32px; }
+}
+
+/* ─── Screenshot lightbox ───
+   Shared by the Cartographer and Stock Pipeline pages. It used to live
+   in the Komorebi page's stylesheet, sized for phone screenshots, which
+   held these desktop screens to 380px wide. */
+.shot-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: shot-lb-in 0.2s ease;
+}
+@keyframes shot-lb-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.shot-lightbox__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: min(1200px, 84vw);
+}
+.shot-lightbox__img {
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  animation: shot-lb-slide 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes shot-lb-slide {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.shot-lightbox__caption {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 500;
+  text-align: center;
+}
+.shot-lightbox__close,
+.shot-lightbox__nav {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.shot-lightbox__close:hover,
+.shot-lightbox__nav:hover { background: rgba(255, 255, 255, 0.18); }
+.shot-lightbox__close { top: 24px; right: 24px; }
+.shot-lightbox__nav { top: 50%; transform: translateY(-50%); }
+.shot-lightbox__nav--prev { left: 24px; }
+.shot-lightbox__nav--next { right: 24px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .shot-lightbox,
+  .shot-lightbox__img { animation: none; }
+}
+@media (max-width: 600px) {
+  .shot-lightbox__content { width: 94vw; }
+  .shot-lightbox__nav { top: auto; bottom: 24px; transform: none; }
+  .shot-lightbox__nav--prev { left: calc(50% - 54px); }
+  .shot-lightbox__nav--next { right: calc(50% - 54px); }
 }

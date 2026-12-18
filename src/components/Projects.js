@@ -5,15 +5,15 @@ import { Link } from 'react-router-dom';
 import { Reveal, MaskedText, StaggerGroup, StaggerItem } from './motion/Motion';
 import './Projects.css';
 
-/* `shot` is the hover preview. Al-Mushtaraka has no screenshot in the
-   repo, so it simply renders without one — the row degrades rather than
-   leaving a hole. */
+/* `shot` is the hover preview. A row without one simply renders
+   without it — the row degrades rather than leaving a hole. */
 const projects = [
   {
-    title: 'Al-Mushtaraka',
-    stack: 'React · Supabase · jsPDF',
-    note: 'A production trading platform, running live with real customers.',
+    title: 'Al Mushtaraka',
+    stack: 'React · Supabase · three.js',
+    note: 'A bilingual English and Arabic catalogue, staff system and 3D product videos for a UAE machinery dealer.',
     link: '/projects/almushtaraka',
+    shot: '/images/almushtaraka/home-en.webp',
     lead: true,
     live: true,
   },
@@ -30,37 +30,6 @@ const projects = [
     link: '/projects/stock-pipeline',
     shot: '/images/stock-pipeline/dashboard.png',
     live: true,
-  },
-  {
-    title: 'Chess Master',
-    stack: 'Vanilla JS · chess.js · Stockfish',
-    link: '/projects/chess-master',
-    shot: '/images/chess/first.png',
-    live: true,
-  },
-  {
-    title: 'Habit Tracker',
-    stack: 'Flutter · Dart · ISAR',
-    link: '/projects/habit-tracker',
-    shot: '/images/HabitTracker/hb1.jpeg',
-  },
-  {
-    title: 'Crypto Wallet UI',
-    stack: 'Flutter · Dart · UI/UX',
-    link: '/projects/crypto-wallet',
-    shot: '/images/crypto.jpeg',
-  },
-  {
-    title: 'Komorebi',
-    stack: 'Flutter · Dart · Mobile Design',
-    link: '/projects/komorebi',
-    shot: '/images/Komorebi/kom1.jpeg',
-  },
-  {
-    title: 'Medium — Landing Page',
-    stack: 'Figma · UI/UX · Design Systems',
-    link: '/projects/medium-redesign',
-    shot: '/images/medium-redesign.png',
   },
 ];
 
@@ -80,7 +49,7 @@ const Projects = () => (
 
       <Reveal delay={0.1}>
         <p className="idx__lead">
-          Eight projects, newest first. Every one opens onto its own page.
+          Three projects, newest first. Every one opens onto its own page.
         </p>
       </Reveal>
 

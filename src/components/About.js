@@ -3,10 +3,9 @@ import { Reveal, MaskedText, StaggerGroup, StaggerItem } from './motion/Motion';
 import './About.css';
 
 const timeline = [
-  { icon: '☕', label: 'JavaFX', desc: 'Started with console & desktop apps in Java' },
+  { icon: '🌐', label: 'Web Dev', desc: 'Now building with React, Node.js & large-scale web platforms' },
   { icon: '📱', label: 'Android', desc: 'Built mobile apps in Android Studio' },
   { icon: '🦋', label: 'Flutter', desc: 'Cross-platform mobile + frontend + backend with Flutter & Dart' },
-  { icon: '🌐', label: 'Web Dev', desc: 'Scaled into React, Node.js & large-scale web platforms' },
 ];
 
 const About = () => (
@@ -26,7 +25,7 @@ const About = () => (
       <Reveal delay={0.1}>
         <p className="about__bio">
           I'm Ahmad Mohsin, a Software Engineering student at the University of Management and
-          Technology (UMT), Lahore — currently in my 6th semester. My journey in tech started with
+          Technology (UMT), Lahore. My journey in tech started with
           curiosity and hasn't stopped since. I've always been keen to test new technologies and
           push what I can build. Today, I focus on full-stack web development, having worked on
           several large-scale web applications.

@@ -518,30 +518,30 @@ const StockPipelineDetail = () => {
 
       {/* ─── Lightbox ─── */}
       {lightbox !== null && (
-        <div className="kom-lightbox" onClick={closeLightbox}>
-          <button className="kom-lightbox__close" onClick={closeLightbox}>
+        <div className="shot-lightbox" onClick={closeLightbox}>
+          <button className="shot-lightbox__close" onClick={closeLightbox}>
             <FiX size={22} />
           </button>
           <button
-            className="kom-lightbox__nav kom-lightbox__nav--prev"
+            className="shot-lightbox__nav shot-lightbox__nav--prev"
             onClick={(e) => { e.stopPropagation(); prevImg(); }}
           >
             ‹
           </button>
-          <div className="kom-lightbox__content" onClick={(e) => e.stopPropagation()}>
+          <div className="shot-lightbox__content" onClick={(e) => e.stopPropagation()}>
             <img
               src={screens[lightbox].img}
               alt={screens[lightbox].title}
-              className="kom-lightbox__img"
+              className="shot-lightbox__img"
             />
-            <div className="kom-lightbox__caption">
+            <div className="shot-lightbox__caption">
               <span className="pipe-gradient">{screens[lightbox].label}</span>
               {' · '}
               {screens[lightbox].title}
             </div>
           </div>
           <button
-            className="kom-lightbox__nav kom-lightbox__nav--next"
+            className="shot-lightbox__nav shot-lightbox__nav--next"
             onClick={(e) => { e.stopPropagation(); nextImg(); }}
           >
             ›

@@ -139,7 +139,7 @@ a.idx__row:hover .idx__preview {
   transform: translate(0, -50%);
 }
 
-/* ─── Row without a link (skills, interests) ─── */
+/* ─── Row without a link (about, skills) ─── */
 .idx__row--static { cursor: default; }
 
 /* ─── Section lead-in used above an index ─── */
@@ -151,7 +151,7 @@ a.idx__row:hover .idx__preview {
 }
 
 /* ═══ Coarse pointers get no hover preview at all ═══
-   It cannot be triggered without a cursor, and loading eight images
+   It cannot be triggered without a cursor, and loading every image
    for something a phone can never show is pure waste. */
 @media (hover: none), (pointer: coarse) {
   .idx__preview { display: none; }

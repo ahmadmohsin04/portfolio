@@ -1,6 +1,6 @@
 import React from 'react';
 import { HiMail } from 'react-icons/hi';
-import { FaLinkedin } from 'react-icons/fa';
+import { FaLinkedin, FaGithub } from 'react-icons/fa';
 import { FiArrowUpRight } from 'react-icons/fi';
 import { Reveal, MaskedText, StaggerGroup, StaggerItem } from './motion/Motion';
 import './Contact.css';
@@ -74,6 +74,33 @@ const Contact = () => (
               </span>
 
               <span className="idx__meta">ahmad-mohsin01</span>
+
+              <span className="idx__view">
+                Open
+                <FiArrowUpRight size={15} />
+              </span>
+            </a>
+          </StaggerItem>
+
+          <StaggerItem>
+            <a
+              href="https://github.com/ahmadmohsin04"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="idx__row idx__row--lead"
+            >
+              <span className="idx__num">03</span>
+
+              <span className="idx__body">
+                <span className="idx__title">
+                  <span className="contact__mark" aria-hidden="true">
+                    <FaGithub />
+                  </span>
+                  GitHub
+                </span>
+              </span>
+
+              <span className="idx__meta">ahmadmohsin04</span>
 
               <span className="idx__view">
                 Open

@@ -48,6 +48,9 @@ const PHRASES_STACKED = words.map((role) => ({
 
 const STACKED = '(max-width: 700px)';
 
+// Read at load rather than typed in, so the page never shows last year.
+const YEAR = new Date().getFullYear();
+
 const Hero = () => {
   const reduced = useReducedMotion();
 
@@ -94,11 +97,11 @@ const Hero = () => {
         <motion.div className="hero__meta" {...rise(NAME_DELAY + 0.42)}>
           <p className="hero__bio">
             Software engineer exploring the full spectrum of tech — from mobile apps to scalable
-            web platforms. Based in Lahore, Pakistan.
+            web platforms.
           </p>
 
           <div className="hero__facts">
-            <p className="hero__location">Lahore, Pakistan · 2026</p>
+            <p className="hero__location">Lahore, Pakistan · {YEAR}</p>
 
             <div className="hero__actions">
               <a
