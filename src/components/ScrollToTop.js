@@ -1,16 +1,23 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { resetScroll } from './motion/Motion';
 
+/* A new page opens at its top, or at the section its link names. Within
+   the page the move is animated, so it is clear where you have gone. */
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  const lastPath = useRef(null);
 
   useEffect(() => {
-    // Goes through Lenis when Lenis is running. A bare window.scrollTo is
-    // written back over by Lenis on the very next frame, which is why a
-    // project opened at whatever position the previous page was left at.
-    resetScroll();
-  }, [pathname]);
+    const samePage = lastPath.current === pathname;
+    lastPath.current = pathname;
+
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior = samePage && !calm ? 'smooth' : 'instant';
+    const target = hash && document.getElementById(hash.slice(1));
+
+    if (target) target.scrollIntoView({ behavior });
+    else window.scrollTo({ top: 0, behavior });
+  }, [pathname, hash, key]);
 
   return null;
 };

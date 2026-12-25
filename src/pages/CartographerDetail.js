@@ -1,9 +1,15 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { FiArrowLeft, FiX } from 'react-icons/fi';
-import { FaGithub, FaExternalLinkAlt, FaYoutube, FaLinkedin } from 'react-icons/fa';
-import '../App.css';
-import './CartographerDetail.css';
+import React from 'react';
+import {
+  ProjectPage,
+  Block,
+  Stats,
+  Rows,
+  List,
+  Figure,
+  Gallery,
+  Video,
+} from '../components/Project';
+import { ExternalLink } from '../components/Layout';
 
 const LIVE     = 'https://codebase-cartographer-mohsin.vercel.app';
 const GITHUB   = 'https://github.com/ahmadmohsin04/codebase_cartographer';
@@ -20,18 +26,15 @@ const stats = [
 
 const pillars = [
   {
-    icon: '🕸',
-    title: 'Dependency graph',
+    term: 'Dependency graph',
     desc: 'Every source file is a node, every internal import an edge. Entry points are marked and heavily-depended-upon files stand out on sight. Pan, zoom, minimap, fit-to-view.',
   },
   {
-    icon: '🧭',
-    title: 'Guided tour',
+    term: 'Guided tour',
     desc: 'A breadth-first walkthrough starting at the entry points and moving outward, up to 20 narrated stops — so you meet the architecture in a sensible reading order, not alphabetically.',
   },
   {
-    icon: '✨',
-    title: 'Plain-English narration',
+    term: 'Plain-English narration',
     desc: 'A summary of what the project is and where to start, plus a one-to-three sentence explanation of any file — streamed token-by-token, generated on demand rather than up front.',
   },
 ];
@@ -58,10 +61,10 @@ const languages = [
 ];
 
 const langShots = [
-  { img: '/images/cartographer/lang-java.webp',   label: 'Java',   desc: 'Spring PetClinic' },
-  { img: '/images/cartographer/lang-python.webp', label: 'Python', desc: 'Flask' },
-  { img: '/images/cartographer/lang-go.webp',     label: 'Go',     desc: 'fzf' },
-  { img: '/images/cartographer/lang-c.webp',      label: 'C',      desc: 'jq — C, Python and JS in one repo' },
+  { img: '/images/cartographer/lang-java.webp',   title: 'Java',   desc: 'Spring PetClinic' },
+  { img: '/images/cartographer/lang-python.webp', title: 'Python', desc: 'Flask' },
+  { img: '/images/cartographer/lang-go.webp',     title: 'Go',     desc: 'fzf' },
+  { img: '/images/cartographer/lang-c.webp',      title: 'C',      desc: 'jq — C, Python and JS in one repo' },
 ];
 
 const deepDives = [
@@ -175,412 +178,126 @@ const scope = [
   'It does not do code review or security analysis, and it does not claim to.',
 ];
 
-const CartographerDetail = () => {
-  const navigate = useNavigate();
-  const [lightbox, setLightbox] = useState(null);
+const speed = [
+  { value: '0.77s', label: 'Landing page' },
+  { value: '2.5s', label: '47-file map' },
+  { value: '2.9s', label: '400-file map' },
+  { value: '~21s', label: 'Cold 1,069-file build' },
+];
 
-  const openLightbox = (i) => setLightbox(i);
-  const closeLightbox = () => setLightbox(null);
-  const prevImg = () => setLightbox((i) => (i - 1 + screens.length) % screens.length);
-  const nextImg = () => setLightbox((i) => (i + 1) % screens.length);
+const CartographerDetail = () => (
+  <ProjectPage
+    kind="Developer tool"
+    title="Codebase Cartographer"
+    summary="Paste any public GitHub repository URL and get an interactive, narrated map of its architecture: a dependency graph, a guided tour, and a plain-English explanation of every file, across eight languages. Nothing is cloned to disk."
+    links={[
+      { label: 'Live app', href: LIVE },
+      { label: 'Source', href: GITHUB },
+      { label: 'LinkedIn post', href: LINKEDIN },
+    ]}
+  >
+    <Block label="At a glance">
+      <Stats items={stats} />
+    </Block>
 
-  return (
-    <div className="detail-page app">
-      <div className="bg-orbs" aria-hidden="true">
-        <div className="orb orb-1" />
-        <div className="orb orb-2" />
-        <div className="orb orb-3" />
-        <div className="orb orb-4" />
-      </div>
+    <Block label="The problem" title="You can read a README in five minutes. The architecture takes days.">
+      <p>
+        Developers lose entire days to the same problem: working out how an unfamiliar project
+        actually fits together. Which file is the entry point? What depends on what? Which twenty
+        files matter and which four hundred are noise? Codebase Cartographer compresses that into
+        about a minute: paste a URL, and the repository is read through the GitHub API, parsed in
+        memory, laid out as an explorable graph, and explained in plain English.
+      </p>
+    </Block>
 
-      {/* Topbar */}
-      <div className="detail__topbar">
-        <div className="detail__topbar-inner">
-          <button className="detail__back-btn" onClick={() => navigate(-1)}>
-            <FiArrowLeft size={18} />
-            Back to Portfolio
-          </button>
-        </div>
-      </div>
+    <Block label="What you get" title="Three ways to read a codebase">
+      <Rows items={pillars} />
+    </Block>
 
-      <div className="detail__content">
+    <Block label="Walkthrough">
+      <Video src={YT_EMBED} title="Codebase Cartographer walkthrough" />
+      <p><ExternalLink href={YOUTUBE}>Watch on YouTube</ExternalLink></p>
+    </Block>
 
-        {/* ─── Hero ─── */}
-        <div className="detail__hero carto-hero">
-          <span className="section-tag">Developer Tool · Next.js + AI</span>
-          <h1 className="detail__title">
-            Codebase <span className="carto-gradient">Cartographer</span>
-          </h1>
-          <p className="detail__tagline">
-            Paste any public GitHub repository URL and get an interactive, narrated map of its
-            architecture — a dependency graph, a guided tour, and a plain-English explanation of
-            every file, across eight languages. Nothing is cloned to disk.
-          </p>
+    <Block label="Screens">
+      <Gallery screens={screens} />
+    </Block>
 
-          <div className="detail__hero-actions">
-            <a href={LIVE} target="_blank" rel="noopener noreferrer" className="btn carto-btn--primary">
-              <span className="carto-live-dot" />
-              Try it Live
-            </a>
-            <a href={YOUTUBE} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
-              <FaYoutube size={16} />
-              Watch Demo
-            </a>
-            <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
-              <FaGithub size={15} />
-              Source
-            </a>
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
-              <FaLinkedin size={15} />
-              Post
-            </a>
-          </div>
+    <Block label="Languages" title="Eight languages, five ways to resolve an import">
+      <p>
+        JavaScript, TypeScript, Python, Java, Kotlin, Go, C and C++. Each one owns both halves of
+        the problem, extraction and resolution.
+      </p>
+      <Rows
+        items={languages.map((l) => ({
+          term: l.lang,
+          desc: <><p><code>{l.form}</code></p><p>{l.how}</p></>,
+        }))}
+      />
+      <Gallery screens={langShots} />
+    </Block>
 
-          <div className="detail__tech-strip" style={{ marginTop: '28px' }}>
-            {['Next.js', 'TypeScript', 'React', 'React Flow', 'Data Visualisation', 'Anthropic API', 'LLM Streaming', 'GitHub API', 'Tailwind CSS', 'Vercel'].map((t) => (
-              <span key={t} className="tag carto-tag">{t}</span>
-            ))}
-          </div>
-        </div>
+    <Block label="Engineering" title="The parts that were actually hard">
+      {deepDives.map((d) => (
+        <React.Fragment key={d.title}>
+          <h4 className="block__title block__sub">{d.title}</h4>
+          {d.body.map((p) => <p key={p}>{p}</p>)}
+          {d.metric && <p className="muted">From {d.metric.from} to {d.metric.to}.</p>}
+        </React.Fragment>
+      ))}
+    </Block>
 
-        {/* ─── Stats ─── */}
-        <div className="carto-stats">
-          {stats.map((s) => (
-            <div key={s.label} className="carto-stat glass-card">
-              <div className="carto-stat__value">{s.value}</div>
-              <div className="carto-stat__label">{s.label}</div>
-            </div>
-          ))}
-        </div>
-
-        {/* ─── Problem ─── */}
-        <div className="detail__section">
-          <span className="section-tag">The Problem</span>
-          <h2 className="detail__section-title">
-            You can read a README in five minutes. The <span className="carto-gradient">architecture</span> takes days.
-          </h2>
-          <p className="carto-prose">
-            Developers lose entire days to the same problem — working out how an unfamiliar project
-            actually fits together. Which file is the entry point? What depends on what? Which twenty
-            files matter and which four hundred are noise? Codebase Cartographer compresses that into
-            about a minute: paste a URL, and the repository is read through the GitHub API, parsed in
-            memory, laid out as an explorable graph, and explained in plain English.
-          </p>
-        </div>
-
-        {/* ─── Pillars ─── */}
-        <div className="detail__section">
-          <span className="section-tag">What you get</span>
-          <h2 className="detail__section-title">
-            Three ways to read a <span className="carto-gradient">codebase</span>
-          </h2>
-          <div className="carto-pillars">
-            {pillars.map((p) => (
-              <div key={p.title} className="carto-pillar glass-card">
-                <div className="carto-pillar__icon">{p.icon}</div>
-                <div className="carto-pillar__title">{p.title}</div>
-                <div className="carto-pillar__desc">{p.desc}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ─── Video ─── */}
-        <div className="detail__section">
-          <span className="section-tag">Walkthrough</span>
-          <h2 className="detail__section-title">
-            See it <span className="carto-gradient">work</span>
-          </h2>
-          <p className="detail__section-sub">Every feature, end to end.</p>
-
-          <div className="carto-video-wrapper glass-card">
-            <iframe
-              src={YT_EMBED}
-              title="Codebase Cartographer — Walkthrough"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              className="carto-video"
-            />
-          </div>
-
-          <a href={YOUTUBE} target="_blank" rel="noopener noreferrer" className="carto-video-link">
-            <FaYoutube size={15} />
-            Watch on YouTube
-            <FaExternalLinkAlt size={10} />
-          </a>
-        </div>
-
-        {/* ─── Gallery ─── */}
-        <div className="detail__section">
-          <span className="section-tag">Screens</span>
-          <h2 className="detail__section-title">
-            The tool, <span className="carto-gradient">in use</span>
-          </h2>
-          <p className="detail__section-sub">Click any screen to expand it.</p>
-
-          <div className="carto-gallery">
-            {screens.map((s, i) => (
-              <div key={s.title} className="carto-gallery__item glass-card" onClick={() => openLightbox(i)}>
-                <div className="carto-gallery__img-wrap">
-                  <img src={s.img} alt={s.title} className="carto-gallery__img" loading="lazy" decoding="async" />
-                  <div className="carto-gallery__overlay">View full screen</div>
-                </div>
-                <div className="carto-gallery__meta">
-                  <span className="carto-screen-badge">{s.label}</span>
-                  <div className="carto-gallery__title">{s.title}</div>
-                  <div className="carto-gallery__desc">{s.desc}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ─── Languages ─── */}
-        <div className="detail__section">
-          <span className="section-tag">Languages</span>
-          <h2 className="detail__section-title">
-            Eight languages, five ways to <span className="carto-gradient">resolve an import</span>
-          </h2>
-          <p className="detail__section-sub">
-            JavaScript, TypeScript, Python, Java, Kotlin, Go, C and C++ — each one owns both halves
-            of the problem, extraction and resolution.
-          </p>
-
-          <div className="carto-langtable">
-            <div className="carto-langtable__head">
-              <div>Language</div>
-              <div>Import form</div>
-              <div>Resolution strategy</div>
-            </div>
-            {languages.map((l) => (
-              <div key={l.lang} className="carto-langtable__row">
-                <div className="carto-langtable__lang">{l.lang}</div>
-                <div className="carto-langtable__form"><code>{l.form}</code></div>
-                <div className="carto-langtable__how">{l.how}</div>
-              </div>
-            ))}
-          </div>
-
-          <div className="carto-langshots">
-            {langShots.map((l) => (
-              <div key={l.label} className="carto-langshot glass-card">
-                <div className="carto-langshot__img-wrap">
-                  <img src={l.img} alt={`${l.label} support`} className="carto-langshot__img" loading="lazy" decoding="async" />
-                </div>
-                <div className="carto-langshot__meta">
-                  <span className="carto-screen-badge">{l.label}</span>
-                  <div className="carto-langshot__desc">{l.desc}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ─── Deep dives ─── */}
-        <div className="detail__section">
-          <span className="section-tag">Engineering</span>
-          <h2 className="detail__section-title">
-            The parts that were <span className="carto-gradient">actually hard</span>
-          </h2>
-
-          <div className="carto-dives">
-            {deepDives.map((d, i) => (
-              <div key={d.title} className="carto-dive glass-card">
-                <div className="carto-dive__index">{String(i + 1).padStart(2, '0')}</div>
-                <div className="carto-dive__body">
-                  <h3 className="carto-dive__title">{d.title}</h3>
-                  {d.body.map((p, j) => (
-                    <p key={j} className="carto-dive__para">{p}</p>
-                  ))}
-                  {d.metric && (
-                    <div className="carto-metric">
-                      <span className="carto-metric__from">{d.metric.from}</span>
-                      <span className="carto-metric__arrow">→</span>
-                      <span className="carto-metric__to">{d.metric.to}</span>
-                    </div>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ─── Performance ─── */}
-        <div className="detail__section">
-          <span className="section-tag">Measured</span>
-          <h2 className="detail__section-title">
-            Real repositories, <span className="carto-gradient">real numbers</span>
-          </h2>
-          <p className="detail__section-sub">
-            Every figure measured against the live deployment or a local production build — not estimated.
-          </p>
-
-          <div className="carto-perf">
-            <div className="carto-perf__head">
-              <div>Repository</div>
-              <div>Language</div>
-              <div className="carto-perf__num">Files</div>
-              <div className="carto-perf__num">Imports</div>
-              <div>Note</div>
-            </div>
+    <Block label="Measured" title="Real repositories, real numbers">
+      <p>
+        Every figure was measured against the live deployment or a local production build, not
+        estimated.
+      </p>
+      <div className="table" tabIndex={0} role="region" aria-label="Measured repositories">
+        <table>
+          <thead>
+            <tr>
+              <th>Repository</th>
+              <th>Language</th>
+              <th className="num">Files</th>
+              <th className="num">Imports</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody>
             {perf.map((p) => (
-              <div key={p.repo} className="carto-perf__row">
-                <div className="carto-perf__repo">{p.repo}</div>
-                <div className="carto-perf__lang">{p.lang}</div>
-                <div className="carto-perf__num carto-perf__val">{p.files}</div>
-                <div className="carto-perf__num carto-perf__val">{p.imports}</div>
-                {p.note && <div className="carto-perf__note">{p.note}</div>}
-              </div>
+              <tr key={p.repo}>
+                <td>{p.repo}</td>
+                <td>{p.lang}</td>
+                <td className="num">{p.files}</td>
+                <td className="num">{p.imports}</td>
+                <td className="muted">{p.note}</td>
+              </tr>
             ))}
-          </div>
-
-          <div className="carto-speed">
-            {[
-              { v: '0.77s', l: 'Landing page' },
-              { v: '2.5s',  l: '47-file map' },
-              { v: '2.9s',  l: '400-file map' },
-              { v: '~21s',  l: 'Cold 1,069-file build' },
-            ].map((s) => (
-              <div key={s.l} className="carto-speed__item">
-                <div className="carto-speed__v">{s.v}</div>
-                <div className="carto-speed__l">{s.l}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ─── Features ─── */}
-        <div className="detail__section">
-          <span className="section-tag">Feature set</span>
-          <h2 className="detail__section-title">
-            Everything it <span className="carto-gradient">does</span>
-          </h2>
-          <div className="carto-features">
-            {featureGroups.map((g) => (
-              <div key={g.title} className="carto-fgroup glass-card">
-                <div className="carto-fgroup__title">{g.title}</div>
-                <ul className="carto-fgroup__list">
-                  {g.items.map((it) => (
-                    <li key={it} className="carto-fgroup__item">
-                      <span className="carto-fgroup__dot" />
-                      {it}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ─── Honest scope ─── */}
-        <div className="detail__section">
-          <span className="section-tag">Scope</span>
-          <h2 className="detail__section-title">
-            What it deliberately <span className="carto-gradient">doesn't do</span>
-          </h2>
-          <div className="carto-scope glass-card">
-            <div className="carto-scope__img-wrap">
-              <img
-                src="/images/cartographer/error-state.webp"
-                alt="Typed, actionable error states"
-                className="carto-scope__img"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div className="carto-scope__body">
-              <ul className="carto-scope__list">
-                {scope.map((s) => (
-                  <li key={s} className="carto-scope__item">
-                    <span className="carto-scope__mark">—</span>
-                    {s}
-                  </li>
-                ))}
-              </ul>
-              <p className="carto-scope__note">
-                The constraints are deliberate, and every failure mode has a typed, actionable error
-                state rather than a blank screen.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* ─── Stack ─── */}
-        <div className="detail__section">
-          <span className="section-tag">Stack</span>
-          <h2 className="detail__section-title">
-            Under the <span className="carto-gradient">hood</span>
-          </h2>
-          <p className="detail__section-sub">
-            Roughly 6,200 lines across 41 TypeScript and CSS files. Solo project.
-          </p>
-          <div className="carto-stack">
-            {stack.map((s) => (
-              <div key={s.group} className="carto-stack__row">
-                <div className="carto-stack__group">{s.group}</div>
-                <div className="carto-stack__items">
-                  {s.items.map((it) => (
-                    <span key={it} className="tag carto-tag">{it}</span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ─── CTA ─── */}
-        <div className="detail__section carto-cta-section">
-          <div className="carto-cta glass-card">
-            <div className="carto-cta__icon">🧭</div>
-            <div>
-              <div className="carto-cta__title">Map a repository yourself</div>
-              <div className="carto-cta__sub">
-                Any public GitHub repo, no sign-in. Try vercel/swr, pmndrs/zustand or your own.
-              </div>
-            </div>
-            <a href={LIVE} target="_blank" rel="noopener noreferrer" className="btn carto-btn--primary carto-cta__btn">
-              Open the app
-              <FaExternalLinkAlt size={11} />
-            </a>
-          </div>
-        </div>
-
+          </tbody>
+        </table>
       </div>
+      <Stats items={speed} />
+    </Block>
 
-      {/* ─── Lightbox ─── */}
-      {lightbox !== null && (
-        <div className="shot-lightbox" onClick={closeLightbox}>
-          <button className="shot-lightbox__close" onClick={closeLightbox}>
-            <FiX size={22} />
-          </button>
-          <button
-            className="shot-lightbox__nav shot-lightbox__nav--prev"
-            onClick={(e) => { e.stopPropagation(); prevImg(); }}
-          >
-            ‹
-          </button>
-          <div className="shot-lightbox__content" onClick={(e) => e.stopPropagation()}>
-            <img src={screens[lightbox].img} alt={screens[lightbox].title} className="shot-lightbox__img" />
-            <div className="shot-lightbox__caption">
-              <span className="carto-gradient">{screens[lightbox].label}</span>
-              {' · '}
-              {screens[lightbox].title}
-            </div>
-          </div>
-          <button
-            className="shot-lightbox__nav shot-lightbox__nav--next"
-            onClick={(e) => { e.stopPropagation(); nextImg(); }}
-          >
-            ›
-          </button>
-        </div>
-      )}
+    <Block label="Features">
+      <Rows items={featureGroups.map((g) => ({ term: g.title, desc: <List items={g.items} /> }))} />
+    </Block>
 
-      <footer className="footer">
-        <p>© 2026 Developed by <span className="gradient-text">Ahmad Mohsin</span></p>
-      </footer>
-    </div>
-  );
-};
+    <Block label="Scope" title="What it deliberately doesn't do">
+      <List items={scope} />
+      <Figure
+        src="/images/cartographer/error-state.webp"
+        alt="Error screen explaining what went wrong and what to do next"
+        caption="Every failure has a typed, actionable error state rather than a blank screen."
+      />
+    </Block>
+
+    <Block label="Stack">
+      <p>Roughly 6,200 lines across 41 TypeScript and CSS files. Solo project.</p>
+      <Rows items={stack.map((s) => ({ term: s.group, desc: s.items.join(', ') }))} />
+      <p><ExternalLink href={LIVE}>Map a repository yourself</ExternalLink></p>
+    </Block>
+  </ProjectPage>
+);
 
 export default CartographerDetail;
