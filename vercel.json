@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.mohsin7.online" }],
+      "destination": "https://mohsin7.online/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "amohsinportfolio.vercel.app" }],
+      "destination": "https://mohsin7.online/:path*",
+      "permanent": true
+    }
+  ]
+}
