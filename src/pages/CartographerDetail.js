@@ -12,7 +12,6 @@ import {
 import { ExternalLink } from '../components/Layout';
 
 const LIVE     = 'https://codebase-cartographer-mohsin.vercel.app';
-const GITHUB   = 'https://github.com/ahmadmohsin04/codebase_cartographer';
 const LINKEDIN = 'https://www.linkedin.com/posts/ahmad-mohsin01_softwareengineering-typescript-nextjs-ugcPost-7496619214674526208-92_T/';
 const YOUTUBE  = 'https://youtu.be/4kfdFSao31Q';
 const YT_EMBED = 'https://www.youtube.com/embed/4kfdFSao31Q';
@@ -192,7 +191,6 @@ const CartographerDetail = () => (
     summary="Paste any public GitHub repository URL and get an interactive, narrated map of its architecture: a dependency graph, a guided tour, and a plain-English explanation of every file, across eight languages. Nothing is cloned to disk."
     links={[
       { label: 'Live app', href: LIVE },
-      { label: 'Source', href: GITHUB },
       { label: 'LinkedIn post', href: LINKEDIN },
     ]}
   >
